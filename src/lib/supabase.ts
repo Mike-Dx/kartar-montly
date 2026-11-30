@@ -1,12 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
+import { resolveSupabaseConfig } from '@/lib/supabase-config'
 import type { Database } from '@/types/database'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const { target, url, anonKey } = resolveSupabaseConfig(import.meta.env)
 
-if (!url || !anonKey) {
-  throw new Error('VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY wajib diisi di .env.local')
-}
+export const supabaseTarget = target
 
 export const supabase = createClient<Database>(url, anonKey, {
   auth: { persistSession: true, autoRefreshToken: true },

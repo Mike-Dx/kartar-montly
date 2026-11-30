@@ -4,27 +4,63 @@
  *   npm run seed:admin
  *
  * Reads (from env or .env.seed):
- *   SUPABASE_URL               default http://127.0.0.1:54321
- *   SUPABASE_SERVICE_ROLE_KEY  required (see `npx supabase status`)
- *   ADMIN_USERNAME             default "admin"
- *   ADMIN_PASSWORD             default "admin123" (change it after first login!)
- *   ADMIN_FULL_NAME            default "Admin"
+ *   SUPABASE_TARGET                  "local" (default) or "cloud"
+ *   SUPABASE_LOCAL_URL               default http://127.0.0.1:54321
+ *   SUPABASE_LOCAL_SERVICE_ROLE_KEY  required for local (see `npx supabase status -o env`)
+ *   SUPABASE_CLOUD_URL               required for cloud
+ *   SUPABASE_CLOUD_SERVICE_ROLE_KEY  required for cloud
+ *   (Fallback: SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY)
+ *   ADMIN_USERNAME                   default "admin"
+ *   ADMIN_PASSWORD                   default "admin123" (change it after first login!)
+ *   ADMIN_FULL_NAME                  default "Admin"
  *
  * Idempotent: re-running reuses the existing auth user / member row.
  */
 import { createClient } from '@supabase/supabase-js'
 
-const url = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+const rawTarget = process.env.SUPABASE_TARGET?.trim().toLowerCase()
+if (rawTarget && rawTarget !== 'local' && rawTarget !== 'cloud') {
+  console.error(
+    `SUPABASE_TARGET="${process.env.SUPABASE_TARGET}" tidak valid. Gunakan "local" atau "cloud".`,
+  )
+  process.exit(1)
+}
+const target = rawTarget === 'cloud' ? 'cloud' : 'local'
+
+const url =
+  target === 'cloud'
+    ? process.env.SUPABASE_CLOUD_URL?.trim() || process.env.SUPABASE_URL?.trim()
+    : process.env.SUPABASE_LOCAL_URL?.trim() ||
+      process.env.SUPABASE_URL?.trim() ||
+      'http://127.0.0.1:54321'
+
+const serviceKey =
+  target === 'cloud'
+    ? process.env.SUPABASE_CLOUD_SERVICE_ROLE_KEY?.trim() ||
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+    : process.env.SUPABASE_LOCAL_SERVICE_ROLE_KEY?.trim() ||
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+
 const username = (process.env.ADMIN_USERNAME ?? 'admin').toLowerCase()
 const password = process.env.ADMIN_PASSWORD ?? 'admin123'
 const fullName = process.env.ADMIN_FULL_NAME ?? 'Admin'
 const email = `${username}@kartar.local`
 
-if (!serviceKey) {
-  console.error('SUPABASE_SERVICE_ROLE_KEY belum diisi (lihat `npx supabase status`).')
+if (!url) {
+  console.error(
+    `SUPABASE_${target.toUpperCase()}_URL (atau SUPABASE_URL) belum diisi untuk target "${target}".`,
+  )
   process.exit(1)
 }
+
+if (!serviceKey) {
+  console.error(
+    `SUPABASE_${target.toUpperCase()}_SERVICE_ROLE_KEY (atau SUPABASE_SERVICE_ROLE_KEY) belum diisi untuk target "${target}".`,
+  )
+  process.exit(1)
+}
+
+console.log(`Target Supabase: ${target} (${url})`)
 
 const admin = createClient(url, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },

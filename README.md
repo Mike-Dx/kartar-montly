@@ -31,23 +31,40 @@ npx supabase status -o env
 
 ### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in `VITE_SUPABASE_ANON_KEY` using `ANON_KEY` from `npx supabase status -o env`:
+Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_TARGET` to `local` or `cloud`:
 
 ```bash
 cp .env.example .env.local
 ```
 
 ```env
-VITE_SUPABASE_URL=http://127.0.0.1:54321
-VITE_SUPABASE_ANON_KEY=<ANON_KEY-from-supabase-status>
+# Switch between 'local' and 'cloud'
+VITE_SUPABASE_TARGET=local
+
+# Local Supabase (from `npx supabase status -o env`)
+VITE_SUPABASE_LOCAL_URL=http://127.0.0.1:54321
+VITE_SUPABASE_LOCAL_ANON_KEY=<ANON_KEY-from-supabase-status>
+
+# Cloud Supabase (from Supabase Dashboard -> Project Settings -> API)
+VITE_SUPABASE_CLOUD_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_CLOUD_ANON_KEY=<cloud-anon-key>
 ```
+
+To switch between local and cloud, change `VITE_SUPABASE_TARGET` (`local` or `cloud`) in `.env.local` and restart the dev server. Direct `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables are also supported as fallbacks (useful for production hosting).
 
 ### 4. Seed the first Super Admin
 
-Create a `.env.seed` file with `SERVICE_ROLE_KEY` from `npx supabase status -o env`:
+Create a `.env.seed` file with your local and/or cloud service role keys:
 
 ```env
-SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY-from-supabase-status>
+SUPABASE_TARGET=local
+
+SUPABASE_LOCAL_URL=http://127.0.0.1:54321
+SUPABASE_LOCAL_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY-from-supabase-status>
+
+# SUPABASE_CLOUD_URL=https://<project-ref>.supabase.co
+# SUPABASE_CLOUD_SERVICE_ROLE_KEY=<cloud-service-role-key>
+
 # Optional overrides:
 # ADMIN_USERNAME=admin
 # ADMIN_PASSWORD=admin123
