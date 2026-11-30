@@ -1,14 +1,14 @@
 /**
- * Creates the first admin (Ketua): an Auth user + its `members` row.
+ * Creates the first Super Admin: an Auth user + its `members` row.
  *
  *   npm run seed:admin
  *
  * Reads (from env or .env.seed):
  *   SUPABASE_URL               default http://127.0.0.1:54321
  *   SUPABASE_SERVICE_ROLE_KEY  required (see `npx supabase status`)
- *   ADMIN_USERNAME             default "ketua"
- *   ADMIN_PASSWORD             default "ketua123" (change it after first login!)
- *   ADMIN_FULL_NAME            default "Ketua"
+ *   ADMIN_USERNAME             default "admin"
+ *   ADMIN_PASSWORD             default "admin123" (change it after first login!)
+ *   ADMIN_FULL_NAME            default "Admin"
  *
  * Idempotent: re-running reuses the existing auth user / member row.
  */
@@ -16,9 +16,9 @@ import { createClient } from '@supabase/supabase-js'
 
 const url = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-const username = (process.env.ADMIN_USERNAME ?? 'ketua').toLowerCase()
-const password = process.env.ADMIN_PASSWORD ?? 'ketua123'
-const fullName = process.env.ADMIN_FULL_NAME ?? 'Ketua'
+const username = (process.env.ADMIN_USERNAME ?? 'admin').toLowerCase()
+const password = process.env.ADMIN_PASSWORD ?? 'admin123'
+const fullName = process.env.ADMIN_FULL_NAME ?? 'Admin'
 const email = `${username}@kartar.local`
 
 if (!serviceKey) {
@@ -68,24 +68,24 @@ async function main() {
       .from('members')
       .update({
         auth_user_id: user.id,
-        position: 'ketua',
+        full_name: fullName,
         role: 'super_admin',
         is_active: true,
         inactive_at: null,
       })
       .eq('id', existing.id)
     if (error) throw error
-    console.log(`Member "${username}" diperbarui sebagai Ketua (Super Admin).`)
+    console.log(`Member "${username}" diperbarui sebagai Super Admin.`)
   } else {
     const { error } = await admin.from('members').insert({
       auth_user_id: user.id,
       username,
       full_name: fullName,
-      position: 'ketua',
+      position: 'anggota',
       role: 'super_admin',
     })
     if (error) throw error
-    console.log(`Member "${username}" dibuat sebagai Ketua (Super Admin).`)
+    console.log(`Member "${username}" dibuat sebagai Super Admin.`)
   }
 
   console.log(`\nLogin dengan username "${username}" dan password "${password}".`)

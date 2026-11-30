@@ -32,7 +32,7 @@ Legend: ✅ done · 🟡 in progress / partially verified · ⏳ pending · ⚠�
 - ✅ `supabase/migrations/0001_schema.sql`: enums (`position_t`, `gender_t`, `period_type_t`), all 13 tables, constraints, and indexes (including partial unique index on `dues_payments` excluding `'sukarela'`).
 - ✅ `supabase/migrations/0002_functions.sql`: `today_wib()`, `current_member_id()`, `is_admin()`, `period_key_of()`, `v_dues_bills` (`security_invoker = true`), `v_savings_balance`, and RPCs `record_dues_payment`, `withdraw_all_savings`, `attendance_recap`.
 - ✅ `supabase/migrations/0003_rls.sql`: RLS enabled on all 13 tables; admin full CRUD; anggota read-only on general info + own personal rows.
-- ✅ `supabase/seed.sql` (default settings row) + `supabase/scripts/seed-admin.ts` (creates first Ketua auth user + member row: `ketua` / `ketua123`).
+- ✅ `supabase/seed.sql` (default settings row) + `supabase/scripts/seed-admin.ts` (creates first Super Admin auth user + member row: `admin` / `admin123`).
 - ✅ Types generated to `src/types/database.ts` via `supabase gen types typescript --local`.
 
 ## Phase 2 — Edge Function `admin-users` ✅
@@ -89,4 +89,4 @@ Legend: ✅ done · 🟡 in progress / partially verified · ⏳ pending · ⚠�
 - ✅ **Unit tests (Vitest)**: `src/lib/utils.test.ts` — `npm test` **6/6 passed**.
 - ✅ **TypeScript & production build**: `npm run build` (`tsc -b && vite build`) **0 errors**.
 - ✅ **Lint**: `npm run lint` (`oxlint`) **0 errors**.
-- 🟡 **Manual UI walkthrough**: Ready to run locally (`npm run functions:serve` + `npm run dev`, login as `ketua` / `ketua123`).
+- 🟡 **Manual UI walkthrough**: Ready to run locally (`npm run functions:serve` + `npm run dev`, login as `admin` / `admin123`).
