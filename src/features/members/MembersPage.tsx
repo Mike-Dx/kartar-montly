@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { KeyRound, MoreHorizontal, Pencil, Plus, Search, UserCheck, UserX } from 'lucide-react'
+import { DatePicker } from '@/components/DatePicker'
 import { PageHeader } from '@/components/PageHeader'
 import { EmptyState } from '@/components/EmptyState'
 import {
@@ -662,11 +663,12 @@ export function MembersPage() {
           </DialogHeader>
           <div className="space-y-1.5">
             <Label htmlFor="inactive-at">Tanggal Nonaktif</Label>
-            <Input
+            <DatePicker
               id="inactive-at"
-              type="date"
               value={inactiveAt}
-              onChange={(e) => setInactiveAt(e.target.value)}
+              onChange={setInactiveAt}
+              sheetTitle="Tanggal Nonaktif"
+              required
             />
           </div>
           <DialogFooter>

@@ -15,6 +15,7 @@ import {
   UserPlus,
   X,
 } from 'lucide-react'
+import { DatePicker } from '@/components/DatePicker'
 import { EmptyState } from '@/components/EmptyState'
 import { RichTextEditor, RichTextView } from '@/components/RichTextEditor'
 import {
@@ -571,11 +572,11 @@ export function MeetingDetailPage() {
           <form onSubmit={handleUpdateMeeting} className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="em-date">Tanggal</Label>
-              <Input
+              <DatePicker
                 id="em-date"
-                type="date"
                 value={editDate}
-                onChange={(e) => setEditDate(e.target.value)}
+                onChange={setEditDate}
+                sheetTitle="Tanggal Pertemuan"
                 required
               />
             </div>

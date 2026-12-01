@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Banknote, Plus, Trash2 } from 'lucide-react'
+import { DatePicker } from '@/components/DatePicker'
 import { PageHeader } from '@/components/PageHeader'
 import { EmptyState } from '@/components/EmptyState'
 import { Badge } from '@/components/ui/badge'
@@ -337,11 +338,11 @@ export function SavingsPage() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="dep-date">Tanggal</Label>
-                <Input
+                <DatePicker
                   id="dep-date"
-                  type="date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={setDate}
+                  sheetTitle="Tanggal Setoran"
                   required
                 />
               </div>
@@ -386,11 +387,11 @@ export function SavingsPage() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="wd-date">Tanggal Pencairan</Label>
-              <Input
+              <DatePicker
                 id="wd-date"
-                type="date"
                 value={wdDate}
-                onChange={(e) => setWdDate(e.target.value)}
+                onChange={setWdDate}
+                sheetTitle="Tanggal Pencairan"
                 required
               />
             </div>

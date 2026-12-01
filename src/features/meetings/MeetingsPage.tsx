@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { CalendarClock, ChevronRight, MapPin, Plus } from 'lucide-react'
+import { DatePicker } from '@/components/DatePicker'
 import { PageHeader } from '@/components/PageHeader'
 import { EmptyState } from '@/components/EmptyState'
 import { Badge } from '@/components/ui/badge'
@@ -217,7 +218,20 @@ export function MeetingsPage() {
           <form onSubmit={onCreate} className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="m-date">Tanggal</Label>
-              <Input id="m-date" type="date" {...form.register('date')} />
+              <Controller
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <DatePicker
+                    id="m-date"
+                    value={field.value}
+                    onChange={field.onChange}
+                    sheetTitle="Tanggal Pertemuan"
+                    aria-invalid={!!form.formState.errors.date}
+                    required
+                  />
+                )}
+              />
               {form.formState.errors.date && (
                 <p className="text-destructive text-xs">{form.formState.errors.date.message}</p>
               )}

@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
+import { DatePicker } from '@/components/DatePicker'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -113,7 +114,20 @@ export function EventFormDialog({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="ev-date">Tanggal</Label>
-              <Input id="ev-date" type="date" {...form.register('date')} />
+              <Controller
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <DatePicker
+                    id="ev-date"
+                    value={field.value}
+                    onChange={field.onChange}
+                    sheetTitle="Tanggal Acara"
+                    aria-invalid={!!form.formState.errors.date}
+                    required
+                  />
+                )}
+              />
               {form.formState.errors.date && (
                 <p className="text-destructive text-xs">{form.formState.errors.date.message}</p>
               )}

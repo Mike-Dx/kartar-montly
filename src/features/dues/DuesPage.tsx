@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { Check, Pencil, Plus, Trash2, Users, X } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { EmptyState } from '@/components/EmptyState'
+import { DatePicker } from '@/components/DatePicker'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -705,11 +706,11 @@ function CategoryFormDialog({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="cat-start">Tanggal Mulai</Label>
-              <Input
+              <DatePicker
                 id="cat-start"
-                type="date"
                 value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
+                onChange={setStartDate}
+                sheetTitle="Tanggal Mulai"
                 required
               />
             </div>
@@ -832,11 +833,13 @@ function ParticipantsDialog({
               ))}
             </div>
             <div className="flex items-center gap-2 pt-1">
-              <Input
-                type="date"
+              <DatePicker
                 value={defaultStart}
-                onChange={(e) => setDefaultStart(e.target.value)}
+                onChange={setDefaultStart}
+                displayFormat="d MMM yyyy"
+                sheetTitle="Tanggal Mulai Peserta"
                 className="flex-1"
+                required
               />
               <Button
                 size="sm"
@@ -864,16 +867,18 @@ function ParticipantsDialog({
                   <div key={p.member_id} className="flex items-center justify-between gap-2 p-2.5">
                     <span className="truncate text-sm font-medium">{m?.full_name ?? '–'}</span>
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <Input
-                        type="date"
-                        defaultValue={p.start_date}
+                      <DatePicker
+                        value={p.start_date}
+                        displayFormat="d MMM yyyy"
+                        sheetTitle={`Tanggal Mulai · ${m?.full_name ?? 'Peserta'}`}
                         className="h-8 w-36 text-xs"
-                        onBlur={async (e) => {
-                          if (e.target.value && e.target.value !== p.start_date) {
+                        required
+                        onChange={async (nextDate) => {
+                          if (nextDate && nextDate !== p.start_date) {
                             await updateStart.mutateAsync({
                               category_id: category.id,
                               member_id: p.member_id,
-                              start_date: e.target.value,
+                              start_date: nextDate,
                             })
                             toast.success('Tanggal mulai diperbarui')
                           }
@@ -1088,11 +1093,11 @@ function RecordPaymentDialog({
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="pay-date">Tanggal Bayar</Label>
-              <Input
+              <DatePicker
                 id="pay-date"
-                type="date"
                 value={paidAt}
-                onChange={(e) => setPaidAt(e.target.value)}
+                onChange={setPaidAt}
+                sheetTitle="Tanggal Bayar"
                 required
               />
             </div>
