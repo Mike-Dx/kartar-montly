@@ -79,25 +79,20 @@ npm run seed:admin
 
 Default credentials: username `admin`, password `admin123` (change after first login).
 
-### 5. Serve Edge Functions (for member account management)
-
-In a separate terminal, run:
-
-```bash
-npm run functions:serve
-```
-
-### 6. Start the development server
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
 
+This runs both the Vite dev server and local Supabase Edge Functions (`supabase functions serve`) concurrently.
+
 ### Useful Commands
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start Vite dev server |
+| `npm run dev` | Start Vite dev server and Supabase Edge Functions concurrently |
+| `npm run functions:serve` | Serve Supabase Edge Functions standalone |
 | `npm run build` | Type-check and build for production |
 | `npm run lint` | Run Oxlint |
 | `npm test` | Run Vitest unit tests |
