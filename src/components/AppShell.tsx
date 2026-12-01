@@ -4,6 +4,7 @@ import { useTheme } from 'next-themes'
 import {
   Calendar,
   CalendarClock,
+  ChevronsUpDown,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -105,34 +106,42 @@ export function AppShell() {
         </nav>
 
         <div className="border-t p-3">
-          <div className="mb-2 flex items-center justify-between gap-2 px-1">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{member?.full_name}</p>
-              <p className="text-muted-foreground truncate text-xs">@{member?.username}</p>
-            </div>
-            {member && (
-              <Badge variant="secondary" className="shrink-0">
-                {POSITION_LABEL[member.position]}
-              </Badge>
-            )}
-          </div>
-          <div className="flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="flex-1 justify-start"
-              onClick={() => navigate('/ganti-password')}
-            >
-              <KeyRound className="mr-1.5 size-3.5" />
-              Password
-            </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Ubah tema" onClick={toggleTheme}>
-              {resolvedTheme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </Button>
-            <Button variant="ghost" size="icon-sm" aria-label="Keluar" onClick={handleSignOut}>
-              <LogOut className="size-4" />
-            </Button>
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="hover:bg-sidebar-accent/60 data-[state=open]:bg-sidebar-accent flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left transition-colors"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{member?.full_name}</p>
+                  <p className="text-muted-foreground truncate text-xs">@{member?.username}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {member && (
+                    <Badge variant="secondary" className="shrink-0">
+                      {POSITION_LABEL[member.position]}
+                    </Badge>
+                  )}
+                  <ChevronsUpDown className="text-muted-foreground size-3.5 shrink-0" />
+                </div>
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" sideOffset={8}>
+              <DropdownMenuItem onClick={() => navigate('/ganti-password')}>
+                <KeyRound />
+                Ganti Password
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={toggleTheme}>
+                {resolvedTheme === 'dark' ? <Sun /> : <Moon />}
+                {resolvedTheme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive" onClick={handleSignOut}>
+                <LogOut />
+                Keluar
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </aside>
 
