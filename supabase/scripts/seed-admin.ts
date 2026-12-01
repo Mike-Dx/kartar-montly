@@ -4,15 +4,15 @@
  *   npm run seed:admin
  *
  * Reads (from env or .env.seed):
- *   SUPABASE_TARGET                  "local" (default) or "cloud"
- *   SUPABASE_LOCAL_URL               default http://127.0.0.1:54321
- *   SUPABASE_LOCAL_SERVICE_ROLE_KEY  required for local (see `npx supabase status -o env`)
- *   SUPABASE_CLOUD_URL               required for cloud
- *   SUPABASE_CLOUD_SERVICE_ROLE_KEY  required for cloud
- *   (Fallback: SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY)
- *   ADMIN_USERNAME                   default "admin"
- *   ADMIN_PASSWORD                   default "admin123" (change it after first login!)
- *   ADMIN_FULL_NAME                  default "Admin"
+ *   SUPABASE_TARGET             "local" (default) or "cloud"
+ *   SUPABASE_LOCAL_URL          default http://127.0.0.1:54321
+ *   SUPABASE_LOCAL_SECRET_KEY   required for local (see `npx supabase status`)
+ *   SUPABASE_CLOUD_URL          required for cloud
+ *   SUPABASE_CLOUD_SECRET_KEY   required for cloud
+ *   (Fallback: SUPABASE_URL & SUPABASE_SECRET_KEY)
+ *   ADMIN_USERNAME              default "admin"
+ *   ADMIN_PASSWORD              default "admin123" (change it after first login!)
+ *   ADMIN_FULL_NAME             default "Admin"
  *
  * Idempotent: re-running reuses the existing auth user / member row.
  */
@@ -34,12 +34,10 @@ const url =
       process.env.SUPABASE_URL?.trim() ||
       'http://127.0.0.1:54321'
 
-const serviceKey =
+const secretKey =
   target === 'cloud'
-    ? process.env.SUPABASE_CLOUD_SERVICE_ROLE_KEY?.trim() ||
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
-    : process.env.SUPABASE_LOCAL_SERVICE_ROLE_KEY?.trim() ||
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+    ? process.env.SUPABASE_CLOUD_SECRET_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim()
+    : process.env.SUPABASE_LOCAL_SECRET_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim()
 
 const username = (process.env.ADMIN_USERNAME ?? 'admin').toLowerCase()
 const password = process.env.ADMIN_PASSWORD ?? 'admin123'
@@ -53,16 +51,16 @@ if (!url) {
   process.exit(1)
 }
 
-if (!serviceKey) {
+if (!secretKey) {
   console.error(
-    `SUPABASE_${target.toUpperCase()}_SERVICE_ROLE_KEY (atau SUPABASE_SERVICE_ROLE_KEY) belum diisi untuk target "${target}".`,
+    `SUPABASE_${target.toUpperCase()}_SECRET_KEY (atau SUPABASE_SECRET_KEY) belum diisi untuk target "${target}".`,
   )
   process.exit(1)
 }
 
 console.log(`Target Supabase: ${target} (${url})`)
 
-const admin = createClient(url, serviceKey, {
+const admin = createClient(url, secretKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 })
 

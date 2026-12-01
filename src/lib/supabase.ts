@@ -2,11 +2,11 @@ import { createClient } from '@supabase/supabase-js'
 import { resolveSupabaseConfig } from '@/lib/supabase-config'
 import type { Database } from '@/types/database'
 
-const { target, url, anonKey } = resolveSupabaseConfig(import.meta.env)
+const { target, url, publishableKey } = resolveSupabaseConfig(import.meta.env)
 
 export const supabaseTarget = target
 
-export const supabase = createClient<Database>(url, anonKey, {
+export const supabase = createClient<Database>(url, publishableKey, {
   auth: { persistSession: true, autoRefreshToken: true },
 })
 

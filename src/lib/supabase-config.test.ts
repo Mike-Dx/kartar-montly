@@ -4,16 +4,16 @@ import { resolveSupabaseConfig } from './supabase-config'
 describe('resolveSupabaseConfig', () => {
   const bothEnv = {
     VITE_SUPABASE_LOCAL_URL: 'http://127.0.0.1:54321',
-    VITE_SUPABASE_LOCAL_ANON_KEY: 'local-key',
+    VITE_SUPABASE_LOCAL_PUBLISHABLE_KEY: 'sb_publishable_local',
     VITE_SUPABASE_CLOUD_URL: 'https://demo.supabase.co',
-    VITE_SUPABASE_CLOUD_ANON_KEY: 'cloud-key',
+    VITE_SUPABASE_CLOUD_PUBLISHABLE_KEY: 'sb_publishable_cloud',
   }
 
   it('defaults to local target when VITE_SUPABASE_TARGET is unset', () => {
     expect(resolveSupabaseConfig(bothEnv)).toEqual({
       target: 'local',
       url: 'http://127.0.0.1:54321',
-      anonKey: 'local-key',
+      publishableKey: 'sb_publishable_local',
     })
   })
 
@@ -21,7 +21,7 @@ describe('resolveSupabaseConfig', () => {
     expect(resolveSupabaseConfig({ ...bothEnv, VITE_SUPABASE_TARGET: 'local' })).toEqual({
       target: 'local',
       url: 'http://127.0.0.1:54321',
-      anonKey: 'local-key',
+      publishableKey: 'sb_publishable_local',
     })
   })
 
@@ -29,20 +29,20 @@ describe('resolveSupabaseConfig', () => {
     expect(resolveSupabaseConfig({ ...bothEnv, VITE_SUPABASE_TARGET: ' Cloud ' })).toEqual({
       target: 'cloud',
       url: 'https://demo.supabase.co',
-      anonKey: 'cloud-key',
+      publishableKey: 'sb_publishable_cloud',
     })
   })
 
-  it('falls back to VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY', () => {
+  it('falls back to VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY', () => {
     expect(
       resolveSupabaseConfig({
         VITE_SUPABASE_URL: 'https://fallback.supabase.co',
-        VITE_SUPABASE_ANON_KEY: 'fallback-key',
+        VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_fallback',
       }),
     ).toEqual({
       target: 'local',
       url: 'https://fallback.supabase.co',
-      anonKey: 'fallback-key',
+      publishableKey: 'sb_publishable_fallback',
     })
   })
 
@@ -51,7 +51,7 @@ describe('resolveSupabaseConfig', () => {
       resolveSupabaseConfig({
         VITE_SUPABASE_TARGET: 'cloud',
         VITE_SUPABASE_LOCAL_URL: 'http://127.0.0.1:54321',
-        VITE_SUPABASE_LOCAL_ANON_KEY: 'local-key',
+        VITE_SUPABASE_LOCAL_PUBLISHABLE_KEY: 'sb_publishable_local',
       }),
     ).toThrow(/VITE_SUPABASE_CLOUD_URL/)
   })

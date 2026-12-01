@@ -21,13 +21,13 @@ npm install
 npm run db:start
 ```
 
-Check the local credentials (`API_URL`, `ANON_KEY`, `SERVICE_ROLE_KEY`) with:
+Check the local credentials (`Project URL`, `Publishable`, `Secret`) with:
 
 ```bash
-npx supabase status -o env
+npx supabase status
 ```
 
-> **Note:** Seeing `Not linked.` is normal for local development. Using `-o env` is required in Supabase CLI v3 to display `ANON_KEY` and `SERVICE_ROLE_KEY` (the default table output only shows `Publishable` and `Secret` keys).
+> **Note:** Seeing `Not linked.` is normal for local development.
 
 ### 3. Configure environment variables
 
@@ -41,29 +41,29 @@ cp .env.example .env.local
 # Switch between 'local' and 'cloud'
 VITE_SUPABASE_TARGET=local
 
-# Local Supabase (from `npx supabase status -o env`)
+# Local Supabase (from `npx supabase status`)
 VITE_SUPABASE_LOCAL_URL=http://127.0.0.1:54321
-VITE_SUPABASE_LOCAL_ANON_KEY=<ANON_KEY-from-supabase-status>
+VITE_SUPABASE_LOCAL_PUBLISHABLE_KEY=<Publishable-key-from-supabase-status>
 
-# Cloud Supabase (from Supabase Dashboard -> Project Settings -> API)
+# Cloud Supabase (from Supabase Dashboard -> Project Settings -> API Keys)
 VITE_SUPABASE_CLOUD_URL=https://<project-ref>.supabase.co
-VITE_SUPABASE_CLOUD_ANON_KEY=<cloud-anon-key>
+VITE_SUPABASE_CLOUD_PUBLISHABLE_KEY=<cloud-publishable-key>
 ```
 
-To switch between local and cloud, change `VITE_SUPABASE_TARGET` (`local` or `cloud`) in `.env.local` and restart the dev server. Direct `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` variables are also supported as fallbacks (useful for production hosting).
+To switch between local and cloud, change `VITE_SUPABASE_TARGET` (`local` or `cloud`) in `.env.local` and restart the dev server. Direct `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` variables are also supported as fallbacks (useful for production hosting).
 
 ### 4. Seed the first Super Admin
 
-Create a `.env.seed` file with your local and/or cloud service role keys:
+Create a `.env.seed` file with your local and/or cloud secret keys:
 
 ```env
 SUPABASE_TARGET=local
 
 SUPABASE_LOCAL_URL=http://127.0.0.1:54321
-SUPABASE_LOCAL_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY-from-supabase-status>
+SUPABASE_LOCAL_SECRET_KEY=<Secret-key-from-supabase-status>
 
 # SUPABASE_CLOUD_URL=https://<project-ref>.supabase.co
-# SUPABASE_CLOUD_SERVICE_ROLE_KEY=<cloud-service-role-key>
+# SUPABASE_CLOUD_SECRET_KEY=<cloud-secret-key>
 
 # Optional overrides:
 # ADMIN_USERNAME=admin

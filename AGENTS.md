@@ -33,7 +33,7 @@ Guidance for AI coding agents working in **Kartar Monthly** — a single-tenant 
 | Seed Super Admin | `npm run seed:admin` (uses `.env.seed` if present) |
 | Serve Edge Functions | `npm run functions:serve` |
 
-Requires `.env.local` (copied from `.env.example`) with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+Requires `.env.local` (copied from `.env.example`) with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (or target-specific `VITE_SUPABASE_LOCAL_*` / `VITE_SUPABASE_CLOUD_*` keys).
 
 ## Key Architecture & Conventions
 - **Formatting & TypeScript**: No semicolons, single quotes, trailing commas (`all`), 100-char line width. Strict TS with `verbatimModuleSyntax` (always use `import type` for types), `erasableSyntaxOnly`, `noUnusedLocals`, and `noUnusedParameters`. Always use the `@/*` path alias for `src/*`.

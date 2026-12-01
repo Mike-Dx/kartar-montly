@@ -3,17 +3,17 @@ export type SupabaseTarget = 'local' | 'cloud'
 export interface SupabaseEnv {
   readonly VITE_SUPABASE_TARGET?: string
   readonly VITE_SUPABASE_LOCAL_URL?: string
-  readonly VITE_SUPABASE_LOCAL_ANON_KEY?: string
+  readonly VITE_SUPABASE_LOCAL_PUBLISHABLE_KEY?: string
   readonly VITE_SUPABASE_CLOUD_URL?: string
-  readonly VITE_SUPABASE_CLOUD_ANON_KEY?: string
+  readonly VITE_SUPABASE_CLOUD_PUBLISHABLE_KEY?: string
   readonly VITE_SUPABASE_URL?: string
-  readonly VITE_SUPABASE_ANON_KEY?: string
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string
 }
 
 export interface SupabaseConfig {
   target: SupabaseTarget
   url: string
-  anonKey: string
+  publishableKey: string
 }
 
 export function resolveSupabaseConfig(env: SupabaseEnv): SupabaseConfig {
@@ -32,17 +32,19 @@ export function resolveSupabaseConfig(env: SupabaseEnv): SupabaseConfig {
       ? env.VITE_SUPABASE_CLOUD_URL?.trim() || env.VITE_SUPABASE_URL?.trim()
       : env.VITE_SUPABASE_LOCAL_URL?.trim() || env.VITE_SUPABASE_URL?.trim()
 
-  const anonKey =
+  const publishableKey =
     target === 'cloud'
-      ? env.VITE_SUPABASE_CLOUD_ANON_KEY?.trim() || env.VITE_SUPABASE_ANON_KEY?.trim()
-      : env.VITE_SUPABASE_LOCAL_ANON_KEY?.trim() || env.VITE_SUPABASE_ANON_KEY?.trim()
+      ? env.VITE_SUPABASE_CLOUD_PUBLISHABLE_KEY?.trim() ||
+        env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
+      : env.VITE_SUPABASE_LOCAL_PUBLISHABLE_KEY?.trim() ||
+        env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
 
-  if (!url || !anonKey) {
+  if (!url || !publishableKey) {
     const prefix = target === 'cloud' ? 'VITE_SUPABASE_CLOUD' : 'VITE_SUPABASE_LOCAL'
     throw new Error(
-      `${prefix}_URL dan ${prefix}_ANON_KEY (atau VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY) wajib diisi di .env.local untuk target "${target}".`,
+      `${prefix}_URL dan ${prefix}_PUBLISHABLE_KEY (atau VITE_SUPABASE_URL dan VITE_SUPABASE_PUBLISHABLE_KEY) wajib diisi di .env.local untuk target "${target}".`,
     )
   }
 
-  return { target, url, anonKey }
+  return { target, url, publishableKey }
 }

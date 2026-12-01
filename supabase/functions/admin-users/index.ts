@@ -8,7 +8,7 @@
  *   reactivate       { member_id }
  *   update_username  { member_id, username }
  *
- * The service role key never leaves this function.
+ * The secret key never leaves this function.
  */
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2'
 
@@ -86,14 +86,16 @@ Deno.serve(async (req) => {
 
   try {
     const url = Deno.env.get('SUPABASE_URL')!
-    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
-    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    const publishableKey =
+      Deno.env.get('SUPABASE_PUBLISHABLE_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY')!
+    const secretKey =
+      Deno.env.get('SUPABASE_SECRET_KEY') ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
     const authHeader = req.headers.get('Authorization')
     if (!authHeader?.startsWith('Bearer ')) throw new HttpError(401, 'Tidak terautentikasi')
 
     // Client scoped to the caller: RLS + is_admin() evaluate as them.
-    const caller = createClient(url, anonKey, {
+    const caller = createClient(url, publishableKey, {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false, autoRefreshToken: false },
     })
@@ -106,7 +108,7 @@ Deno.serve(async (req) => {
     if (adminErr) throw new HttpError(500, adminErr.message)
     if (!isSuperAdmin) throw new HttpError(403, 'Hanya Super Admin yang boleh mengelola akun')
 
-    const admin = createClient(url, serviceKey, {
+    const admin = createClient(url, secretKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     })
 
